@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Color system - minimalist palette */
+    --color-primary: theme('colors.blue.600');
+    --color-primary-hover: theme('colors.blue.700');
+    --color-surface: theme('colors.white');
+    --color-surface-secondary: theme('colors.gray.50');
+    --color-border: theme('colors.gray.200');
+    --color-text: theme('colors.gray.900');
+    --color-text-secondary: theme('colors.gray.600');
+    --color-success: theme('colors.green.600');
+    --color-danger: theme('colors.red.600');
+
+    /* Chart colors - light mode */
+    --chart-primary: 59, 130, 246;        /* blue-500 */
+    --chart-secondary: 236, 72, 153;      /* pink-500 */
+    --chart-grid: theme('colors.gray.200');
+    --chart-text: theme('colors.gray.600');
+
+    /* Avatar colors - light mode */
+    --avatar-frej-bg: theme('colors.blue.500');
+    --avatar-frej-face: theme('colors.blue.100');
+    --avatar-frej-hair: theme('colors.blue.900');
+    --avatar-frej-body: theme('colors.blue.400');
+    --avatar-laura-bg: theme('colors.pink.500');
+    --avatar-laura-face: theme('colors.pink.100');
+    --avatar-laura-hair: theme('colors.rose.800');
+    --avatar-laura-body: theme('colors.pink.300');
+  }
+
+  .dark {
+    /* Dark mode color overrides */
+    --color-primary: theme('colors.blue.500');
+    --color-primary-hover: theme('colors.blue.600');
+    --color-surface: theme('colors.gray.900');
+    --color-surface-secondary: theme('colors.gray.800');
+    --color-border: theme('colors.gray.700');
+    --color-text: theme('colors.gray.100');
+    --color-text-secondary: theme('colors.gray.400');
+    --color-success: theme('colors.green.500');
+    --color-danger: theme('colors.red.500');
+
+    /* Chart colors - dark mode */
+    --chart-primary: 96, 165, 250;        /* blue-400 */
+    --chart-secondary: 244, 114, 182;     /* pink-400 */
+    --chart-grid: theme('colors.gray.700');
+    --chart-text: theme('colors.gray.400');
+
+    /* Avatar colors - dark mode (slightly brighter) */
+    --avatar-frej-bg: theme('colors.blue.400');
+    --avatar-frej-face: theme('colors.blue.200');
+    --avatar-frej-hair: theme('colors.blue.500');
+    --avatar-frej-body: theme('colors.blue.300');
+    --avatar-laura-bg: theme('colors.pink.400');
+    --avatar-laura-face: theme('colors.pink.200');
+    --avatar-laura-hair: theme('colors.pink.500');
+    --avatar-laura-body: theme('colors.pink.200');
+  }
+
+  body {
+    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans antialiased;
+  }
+
+  /* Focus states - accessibility */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-600;
+  }
+}
+
+@layer components {
+  /* Card component - minimal shadow, clear purpose */
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6;
+  }
+
+  /* Button - single primary action style */
+  .btn-primary {
+    @apply bg-blue-600 dark:bg-blue-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors min-h-[44px] min-w-[44px];
+  }
+
+  .btn-secondary {
+    @apply bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg font-medium border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors min-h-[44px] min-w-[44px];
+  }
+}

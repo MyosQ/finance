@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SEB Credit Card Invoice Data Schema",
+  "description": "Comprehensive schema for parsed SEB credit card invoice data",
+  "definitions": {
+    "Invoice": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "description": "Unique invoice ID (account-invoiceDate)"},
+        "accountNumber": {"type": "string", "description": "Credit card account number"},
+        "accountHolder": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "address": {"type": "string"},
+            "postalCode": {"type": "string"},
+            "city": {"type": "string"}
+          }
+        },
+        "invoiceDate": {"type": "string", "format": "date", "description": "ISO 8601 date"},
+        "dueDate": {"type": "string", "format": "date"},
+        "periodStart": {"type": "string", "format": "date"},
+        "periodEnd": {"type": "string", "format": "date"},
+        "payment": {
+          "type": "object",
+          "properties": {
+            "bankAccount": {"type": "string"},
+            "kid": {"type": "string", "description": "Payment reference number"},
+            "totalAmount": {"type": "number"},
+            "minimumAmount": {"type": "number"}
+          }
+        },
+        "balance": {
+          "type": "object",
+          "properties": {
+            "previousBalance": {"type": "number"},
+            "paymentsReceived": {"type": "number"},
+            "newTransactions": {"type": "number"},
+            "currentBalance": {"type": "number"}
+          }
+        },
+        "creditLimit": {
+          "type": "object",
+          "properties": {
+            "total": {"type": "number"},
+            "used": {"type": "number"},
+            "available": {"type": "number"}
+          }
+        },
+        "interestRate": {"type": "number", "description": "Monthly interest rate as percentage"},
+        "cards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cardNumber": {"type": "string", "description": "Masked card number"},
+              "cardHolder": {"type": "string"},
+              "totalSpent": {"type": "number"}
+            }
+          }
+        },
+        "payments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {"type": "string", "format": "date"},
+              "description": {"type": "string"},
+              "reference": {"type": "string"},
+              "amount": {"type": "number"}
+            }
+          }
+        },
+        "transactions": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/Transaction"}
+        }
+      }
+    },
+    "Transaction": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "description": "Unique transaction ID"},
+        "cardNumber": {"type": "string"},
+        "cardHolder": {"type": "string"},
+        "purchaseDate": {"type": "string", "format": "date"},
+        "postingDate": {"type": "string", "format": "date"},
+        "merchant": {"type": "string"},
+        "location": {"type": "string"},
+        "category": {"type": "string", "description": "Inferred category"},
+        "amount": {
+          "type": "object",
+          "properties": {
+            "original": {
+              "type": "object",
+              "properties": {
+                "value": {"type": "number"},
+                "currency": {"type": "string"}
+              }
+            },
+            "exchangeRate": {"type": "number"},
+            "nok": {"type": "number"}
+          }
+        },
+        "description": {"type": "string", "description": "Additional transaction details"}
+      },
+      "required": ["id", "cardNumber", "purchaseDate", "postingDate", "merchant", "amount"]
+    },
+    "Summary": {
+      "type": "object",
+      "properties": {
+        "totalInvoices": {"type": "integer"},
+        "totalTransactions": {"type": "integer"},
+        "dateRange": {
+          "type": "object",
+          "properties": {
+            "earliest": {"type": "string", "format": "date"},
+            "latest": {"type": "string", "format": "date"}
+          }
+        },
+        "totalSpent": {"type": "number"},
+        "byCardholder": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "transactionCount": {"type": "integer"},
+              "totalSpent": {"type": "number"}
+            }
+          }
+        },
+        "byCategory": {
+          "type": "object",
+          "additionalProperties": {"type": "number"}
+        },
+        "byMonth": {
+          "type": "object",
+          "additionalProperties": {"type": "number"}
+        },
+        "lastUpdated": {"type": "string", "format": "date-time"}
+      }
+    }
+  }
+}
